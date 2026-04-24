@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Going Green: Imperfect but Powerful</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-soft: #52b788;
+    --green-pale: #d8f3dc;
+    --green-mist: #f0faf2;
+    --cream: #faf8f2;
+    --ink: #1c1c1c;
+    --muted: #6b7c6e;
+    --border: #cfe8d4;
+    --accent: #b7e4c7;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--green-deep);
+    color: white;
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(82,183,136,0.18) 0%, transparent 70%);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-soft);
+    border: 1px solid rgba(82,183,136,0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.15;
+    max-width: 760px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-soft);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    max-width: 540px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .hero-byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+
+  .hero-byline span { display: flex; align-items: center; gap: 6px; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    background: var(--green-pale);
+    border-left: 4px solid var(--green-soft);
+    padding: 28px 36px;
+    margin: 48px 0;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--green-deep);
+    line-height: 1.5;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* LAYOUT */
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 32px 96px;
+  }
+
+  /* SECTION HEADINGS */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin: 56px 0 20px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 40px 0 14px;
+  }
+
+  p { margin-bottom: 20px; color: #2e2e2e; }
+
+  strong { font-weight: 500; color: var(--green-deep); }
+
+  /* TIPS GRID */
+  .tips-section {
+    background: var(--green-mist);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin: 40px 0;
+  }
+
+  .tips-section h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--green-deep);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: #2e2e2e;
+    line-height: 1.4;
+  }
+
+  .tip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* SINGLE TIPS LIST (kitchen section etc.) */
+  .tip-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tip-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .tip-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: var(--green-deep);
+    color: white;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin: 56px 0;
+    text-align: center;
+  }
+
+  .callout p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: white;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .callout strong {
+    color: var(--green-soft);
+    font-style: normal;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* STAT HIGHLIGHT */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--green-mid);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .article-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-motto {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--green-mid);
+  }
+
+  @media (max-width: 600px) {
+    .tips-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr; }
+    .hero { padding: 60px 24px 48px; }
+    .article-wrap { padding: 48px 20px 64px; }
+    .pull-quote { padding: 20px 24px; }
+    .callout { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-tag">Sustainable living</div>
+  <h1>Going green:<br><em>imperfect but powerful</em></h1>
+  <p class="hero-sub">Why ditching perfection might be the most eco-friendly thing you do — and 30 beginner tips to actually get started</p>
+  <div class="hero-byline">
+    <span>Rhiannon Barriball &amp; Julie Navitka</span>
+    <span>·</span>
+    <span>2025</span>
+  </div>
+</header>
+
+<main class="article-wrap">
+
+  <div class="pull-quote">
+    <p>"We don't need a handful of people doing zero waste perfectly. We need millions of people doing it imperfectly."</p>
+    <cite>— Anne-Marie Bonneau, Zero Waste Chef</cite>
+  </div>
+
+  <p>We are constantly reminded of the climate crisis and the urgent need to change our habits. But the truth is, living as a <strong>perfect</strong> environmentalist in today's world feels almost impossible.</p>
+
+  <p>Social media, comparison culture, and the rise of "eco influencers" often make sustainability look effortless — but the reality is very different. Many of us are left feeling like we're not doing enough, even when we're already making meaningful efforts.</p>
+
+  <h2>The pressure to be perfect</h2>
+
+  <p>It's easy to focus on what we're not doing: the plastic we still use, the flights we've taken, the habits we haven't broken. But we rarely stop to acknowledge what <strong>we are</strong> doing. No one is a perfect environmentalist — including the people writing this.</p>
+
+  <p>Take Rhiannon: she holds a master's in Sustainability, co-founded a plastic-free business, and works in clean energy. But she still drives a car — because growing up in a small village in the South West of the UK, public transport was barely an option. The nearest train station was a 15-minute drive, and buses were rare and unreliable.</p>
+
+  <p>And yet, she still hears: <em>"You care about the environment, but you drive a car?"</em> These criticisms ignore context and dismiss the many other positive actions people take. They feed the false narrative that unless you're doing everything perfectly, your efforts don't count.</p>
+
+  <p><strong>But they do. Every change matters.</strong></p>
+
+  <h2>The weight of urgency</h2>
+
+  <p>The growth in climate awareness is amazing and necessary. But it also brings feelings of guilt and anxiety. We're navigating a long list of global problems, and it can be hard to know where to begin.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">8M</div>
+      <div class="stat-label">metric tons of plastic entered the ocean in 2010 alone</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">of all food production emissions come from raising livestock and their feed</div>
+    </div>
+  </div>
+
+  <p>Microplastics have now been found in clouds, our blood, and even the human placenta. Much of our food and many of the cleaning and health and beauty products we consume and use contain carcinogens and other chemicals that have negative health effects on the human body and our waterways.</p>
+
+  <p>There's a widespread myth that sustainability is all-or-nothing — that you can go zero waste overnight. But real change doesn't happen instantly. It happens gradually. Everyone has different starting points, challenges, and access levels.</p>
+
+  <div class="callout">
+    <p>Being an environmentalist doesn't mean being perfect. It means being <strong>committed to trying</strong> — and that alone is powerful.</p>
+  </div>
+
+  <h2>What does it mean to go green?</h2>
+
+  <p>For decades we've been influenced into unsustainable living by large corporations that encourage us to consume more. More clothing, more food, more plastic, more everything. If we want to live a more ethically and environmentally sound lifestyle, we need to start considering not only our level of consumption, but the materials our items are made from and the fashion in which they are manufactured.</p>
+
+  <p>The first step to practicing <strong>power over purchase</strong> is changing one's mindset and choosing to begin living on the green. Adopting a minimalist and eco-friendly mindset can be freeing.</p>
+
+  <p>Choosing to live a more sustainable lifestyle can be daunting, especially if you don't know where to start. Choose which eco-aware actions seem most attainable for you and go from there. Rome wasn't built in a day, so don't put too much pressure on yourself to create a green lifestyle overnight!</p>
+
+  <div class="divider">Practical tips</div>
+
+  <h2>Easy eco-conscious habits for beginners</h2>
+
+  <h3>Carbon footprint reduction</h3>
+  <p>There are many ways we can decrease our carbon emissions, from making more energy-efficient choices to greening our commute.</p>
+
+  <div class="tips-section">
+    <h3>Start here</h3>
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-dot"></div>Turn off lights and unplug appliances when not in use</div>
+      <div class="tip-item"><div class="tip-dot"></div>Hang your clothes to dry outside when there's nice weather</div>
+      <div class="tip-item"><div class="tip-dot"></div>Set your water heater's temperature to 49°C for maximum efficiency</div>
+      <div class="tip-item"><div class="tip-dot"></div>Set the thermostat a few degrees cooler in winter and warmer in summer</div>
+      <div class="tip-item"><div class="tip-dot"></div>Practice eco-driving anytime you use your vehicle</div>
+      <div class="tip-item"><div class="tip-dot"></div>Start carpooling at least once or twice a week with a nearby coworker</div>
+      <div class="tip-item"><div class="tip-dot"></div>Use public transport, your bike, or your feet to get to work once a week</div>
+      <div class="tip-item"><div class="tip-dot"></div>Walk or cycle instead of driving, when possible</div>
+    </div>
+  </div>
+
+  <h3>Reduce single-use plastics</h3>
+  <p>Single-use plastics are one of the biggest contributors to ocean pollution. The good news? The swaps are easy.</p>
+
+  <ul class="tip-list">
+    <li>Invest in a reusable water bottle — you could save an average of 1,500 plastic bottles per year</li>
+    <li>Switch to reusable canvas shopping bags, coffee mugs, and food containers</li>
+    <li>Buy loose fruit and veg where you can, skipping excess plastic packaging</li>
+    <li>Choose products with minimal or recyclable packaging, and look for Fair Trade or FSC-certified goods</li>
+  </ul>
+
+  <h3>Sustainable food habits</h3>
+  <p>The FDA estimates that food waste accounts for 30–40% of the food supply in the US. And raising livestock and growing their feed is responsible for almost 60% of all food production emissions.</p>
+
+  <ul class="tip-list">
+    <li>Reduce your meat intake — even a few meatless days a week makes a real difference</li>
+    <li>Cook at home more often — dining out and ordering in often leads to more food waste</li>
+    <li>Start a compost bin in the yard, on the balcony, or even in a cupboard</li>
+    <li>Shop local and in season to reduce transportation emissions — farmers' markets are a great start</li>
+    <li>Take a regular inventory of what you have and use it up before buying more</li>
+    <li>Embrace leftovers for lunch!</li>
+    <li>If you have the time and space, grow some of your own vegetables and herbs at home</li>
+  </ul>
+
+  <h3>Green your home</h3>
+  <ul class="tip-list">
+    <li>Swap chemical cleaning products for natural alternatives like vinegar and baking soda</li>
+    <li>Look for eco-certified skincare and beauty products that are safer for waterways</li>
+    <li>Fix leaks, take shorter showers, and install low-flow shower heads to conserve water</li>
+    <li>Choose products made from sustainable, recycled, or upcycled materials</li>
+  </ul>
+
+  <h3>Conscious consumption &amp; fashion</h3>
+  <p>Fast fashion is one of the most environmentally damaging industries on the planet.</p>
+
+  <ul class="tip-list">
+    <li>Buy second-hand or from sustainable clothing brands when you need something new</li>
+    <li>Swap clothes with friends, family, or neighbors instead of buying new</li>
+    <li>Delete fast fashion apps, unfollow them on social, and unsubscribe from their emails</li>
+    <li>Repair items instead of replacing them — it saves money and reduces waste</li>
+    <li>Support companies that are transparent about their sustainability efforts</li>
+  </ul>
+
+  <div class="divider">The bigger picture</div>
+
+  <h2>Let's redefine environmentalism</h2>
+
+  <p>We must stop viewing environmentalism as a test we can fail. It's not about doing everything — it's about doing <strong>something</strong>. When millions of people take imperfect action, the impact is huge.</p>
+
+  <p>Besides benefitting the environment, going green can also improve your quality of life. Since living greener means conserving your resources and reducing waste, you can build habits of living with less — which means less clutter and less money wasted on things you never use.</p>
+
+  <p>There may be an initial cost and time spent learning how to live greener, but in the long run, you can save much more money by consuming less and reusing more.</p>
+
+  <div class="pull-quote">
+    <p>Don't let guilt stop you from starting. Progress is progress, even if it's imperfect.</p>
+    <cite>— It's better to be imperfectly eco than not eco at all</cite>
+  </div>
+
+  <p>So if you care, and you're trying — you're already doing great. Keep going. Once you make one change, you'll likely want to make another.</p>
+
+  <footer class="article-footer">
+    <span class="footer-tag">Successfully Sustainable &amp; The Climate App · 2025</span>
+    <span class="footer-motto">One imperfect step at a time.</span>
+  </footer>
+
+</main>
+</body>
+</html>
